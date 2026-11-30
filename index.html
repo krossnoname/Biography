@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08090a">
-<meta name="description" content="KROSS и ezkkka — ночной био-протокол. Только Telegram и Discord. Ghost mode.">
-<title>KROSS · ezkkka — ghost mode</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2308090a'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-size='38' font-weight='900' fill='%23e11d2e' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#060a12">
+<meta name="description" content="KROSS и ezkkka — новогодний био-протокол 2027. Снег, салют, ghost mode. Только Telegram и Discord.">
+<title>KROSS · ezkkka — new year mode</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23060a12'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-size='38' font-weight='900' fill='%23e11d2e' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
@@ -22,11 +22,13 @@ window.setTimeout(function(){
 </script>
 <style>
 :root{
-  --bg:#08090a;
+  --bg:#060a12;
   --ink:#ecece6;
   --mut:#7d8078;
   --ac:#e11d2e;
   --po:#6dff3a;
+  --gold:#f6c453;
+  --ice:#d7ecff;
   --line:rgba(236,236,230,.12);
   --grid:rgba(236,236,230,.045);
   --font-d:'Unbounded',sans-serif;
@@ -39,8 +41,9 @@ body{
   min-height:100vh;
   overflow-x:hidden;
   background:
-    radial-gradient(60% 40% at 0% 0%,rgba(225,29,46,.14),transparent 70%),
-    radial-gradient(45% 30% at 100% 100%,rgba(109,255,58,.06),transparent 70%),
+    radial-gradient(60% 40% at 0% 0%,rgba(225,29,46,.15),transparent 70%),
+    radial-gradient(45% 30% at 100% 100%,rgba(109,255,58,.07),transparent 70%),
+    radial-gradient(35% 28% at 70% 85%,rgba(246,196,83,.06),transparent 70%),
     linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 96px,
     linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/96px 100%,
     var(--bg);
@@ -61,11 +64,13 @@ button{font:inherit;color:inherit}
 .glow i{position:absolute;display:block;border-radius:50%;will-change:transform}
 .glow .g1{width:70vmax;height:70vmax;left:-25vmax;top:-25vmax;background:radial-gradient(circle,rgba(225,29,46,.17),transparent 62%);animation:drift1 22s ease-in-out infinite alternate}
 .glow .g2{width:60vmax;height:60vmax;right:-20vmax;bottom:-20vmax;background:radial-gradient(circle,rgba(109,255,58,.09),transparent 62%);animation:drift2 26s ease-in-out infinite alternate}
+.glow .g3{width:45vmax;height:45vmax;left:55%;top:60%;background:radial-gradient(circle,rgba(246,196,83,.07),transparent 62%);animation:drift1 30s ease-in-out infinite alternate-reverse}
 @keyframes drift1{to{transform:translate(8vmax,6vmax) scale(1.12)}}
 @keyframes drift2{to{transform:translate(-8vmax,-6vmax) scale(.92)}}
 .sweep{position:fixed;left:0;right:0;top:0;height:130px;z-index:1;pointer-events:none;background:linear-gradient(transparent,rgba(225,29,46,.055),transparent);animation:sweep 9s linear infinite}
 @keyframes sweep{from{transform:translateY(-140px)}to{transform:translateY(100vh)}}
 #fx{position:fixed;inset:0;z-index:1;pointer-events:none}
+#fw{position:fixed;inset:0;z-index:240;pointer-events:none}
 .noise{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.045;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
 .scanlines{position:fixed;inset:0;z-index:39;pointer-events:none;opacity:.28;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
 .pg{position:fixed;top:0;left:0;height:2px;width:100%;z-index:120;background:linear-gradient(90deg,var(--ac),var(--po));transform-origin:0 50%;transform:scaleX(0)}
@@ -88,7 +93,7 @@ html.fine,html.fine *{cursor:none!important}
 html.fine textarea,html.fine input{cursor:text!important}
 html.cur-big #curRing{width:54px;height:54px;border-color:var(--ac);background:rgba(225,29,46,.08)}
 
-.top{position:sticky;top:0;z-index:100;background:rgba(8,9,10,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top{position:sticky;top:0;z-index:100;background:rgba(6,10,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--ac),var(--po),transparent)}
 .top-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:11px 20px}
 .brand{font:900 15px var(--font-d);letter-spacing:2px;text-decoration:none;color:var(--ink);flex-shrink:0}
@@ -115,6 +120,7 @@ html.cur-big #curRing{width:54px;height:54px;border-color:var(--ac);background:r
 .big span:hover{color:var(--ac);-webkit-text-stroke-color:var(--ac);transform:translateY(-14px) rotate(-5deg)}
 .and{font:500 clamp(20px,4.5vw,34px)/1.2 var(--font-d);color:var(--ink)}
 .and i{font-style:normal;color:var(--ac)}
+.nybadge{display:inline-block;margin-left:12px;padding:2px 9px;border:1px solid rgba(246,196,83,.5);border-radius:99px;color:var(--gold);font:600 10.5px var(--font-m);letter-spacing:2px;vertical-align:middle;text-shadow:0 0 14px rgba(246,196,83,.35)}
 .term{margin-top:24px;color:var(--ac);font:500 14px var(--font-m);min-height:24px}
 .term u{display:inline-block;width:9px;height:17px;background:var(--ac);vertical-align:middle;margin-left:4px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -123,6 +129,12 @@ html.cur-big #curRing{width:54px;height:54px;border-color:var(--ac);background:r
 .scrollhint{margin-top:48px;display:flex;align-items:center;gap:10px;color:var(--mut);font:11px var(--font-m);letter-spacing:2px;text-transform:uppercase}
 .scrollhint i{display:block;width:1px;height:34px;background:linear-gradient(var(--ac),transparent);animation:drop 1.9s ease-in-out infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.garland{display:flex;justify-content:space-between;align-items:flex-start;height:20px;margin:0 0 24px;border-top:1px solid rgba(236,236,230,.16);position:relative}
+.garland i{display:block;width:8px;height:11px;margin-top:-1px;border-radius:50% 50% 46% 46%/62% 62% 38% 38%;background:currentColor;box-shadow:0 0 9px 1px currentColor;opacity:.85;animation:twinkle 2.6s ease-in-out infinite;animation-delay:var(--d,0s);transform-origin:top center}
+.garland i:nth-child(3n){color:var(--ac)}
+.garland i:nth-child(3n+1){color:var(--po)}
+.garland i:nth-child(3n+2){color:var(--gold)}
+@keyframes twinkle{0%,100%{opacity:.35;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.25)}}
 
 body.glitch .big{animation:jit .5s steps(2) both}
 body.glitch .big span:nth-child(odd){color:var(--ac);-webkit-text-stroke-color:var(--ac)}
@@ -254,13 +266,35 @@ textarea:focus{outline:0;border-color:var(--ac)}
 .toast{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,12px);z-index:230;background:#141516;border:1px solid var(--ac);color:var(--ink);padding:10px 16px;font:500 12.5px var(--font-m);border-radius:10px;box-shadow:0 10px 40px rgba(225,29,46,.2);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-html.calm #fx,html.calm .sweep,html.calm .glow i,html.calm .scrollhint i{display:none}
-html.calm .mq-track,html.calm .big span,html.calm .eq b,html.calm .hours i.now,html.calm .dot.g{animation:none!important}
+.ny-grid{display:grid;grid-template-columns:1fr 220px;gap:26px;align-items:center}
+.ny-count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:540px}
+.ny-cell{border:1px solid rgba(246,196,83,.25);background:linear-gradient(160deg,rgba(246,196,83,.07),rgba(255,255,255,.01));border-radius:14px;padding:14px 8px;text-align:center;transition:border-color .2s,box-shadow .2s,transform .2s}
+.ny-cell:hover{border-color:var(--gold);box-shadow:0 0 30px rgba(246,196,83,.12);transform:translateY(-2px)}
+.ny-cell b{display:block;font:700 clamp(24px,4.6vw,38px)/1 var(--font-d);color:var(--gold);letter-spacing:1px}
+.ny-cell small{display:block;margin-top:7px;font:10px var(--font-m);letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
+.tree{width:100%;max-width:220px;justify-self:end;filter:drop-shadow(0 10px 30px rgba(46,204,113,.12))}
+.tree .tl{animation:twinkle 2.2s ease-in-out infinite;animation-delay:var(--d,0s);transform-box:fill-box;transform-origin:center}
+.tree .star{animation:starPulse 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes starPulse{50%{opacity:.55;transform:scale(.9)}}
+.meta .gold{color:var(--gold);border-color:rgba(246,196,83,.35)}
+
+.gift{position:fixed;inset:0;z-index:225;display:none;background:rgba(4,7,12,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14vh 20px 20px;justify-content:center;align-items:flex-start}
+.gift.open{display:flex}
+.gift-box{width:min(460px,100%);background:linear-gradient(165deg,#0d1420,#0a0f18);border:1px solid rgba(246,196,83,.35);border-radius:20px;padding:34px 28px 30px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 60px rgba(246,196,83,.08);animation:palIn .3s ease both;position:relative}
+.gift-box svg{display:block;margin:0 auto 14px}
+.gift-box h3{font:700 19px var(--font-d);letter-spacing:1px;margin-bottom:10px;color:var(--gold)}
+.gift-box p{color:#cfcfc8;font-size:13.5px;line-height:1.75}
+.gift-box p.mut{margin-top:10px}
+.gift-close{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer;line-height:1}
+.gift-close:hover{color:var(--ac)}
+
+html.calm #fx,html.calm #fw,html.calm .sweep,html.calm .glow i,html.calm .scrollhint i{display:none}
+html.calm .mq-track,html.calm .big span,html.calm .eq b,html.calm .hours i.now,html.calm .dot.g,html.calm .garland i,html.calm .tree .tl,html.calm .tree .star{animation:none!important}
 html.calm .term u{animation:none}
 html.calm *{transition-duration:.001s!important}
 html.calm .hours i{transform:none!important}
 
-.row.in .kv,.row.in .track,.row.in .chip,.row.in details,.row.in .lk,.row.in .rl div,.row.in .card,.row.in .fact,.row.in .quote{animation:up .55s ease backwards;animation-delay:calc(var(--i,0)*55ms)}
+.row.in .kv,.row.in .track,.row.in .chip,.row.in details,.row.in .lk,.row.in .rl div,.row.in .card,.row.in .fact,.row.in .quote,.row.in .ny-cell,.row.in .tree{animation:up .55s ease backwards;animation-delay:calc(var(--i,0)*55ms)}
 @keyframes up{from{opacity:0;transform:translateY(12px)}}
 
 @media(max-width:860px){
@@ -274,12 +308,20 @@ html.calm .hours i{transform:none!important}
   .hero{padding:52px 0 34px}
   .lk strong{font-size:clamp(22px,7vw,34px)}
   .pal{padding-top:8vh}
+  .ny-grid{grid-template-columns:1fr}
+  .ny-count{max-width:none}
+  .tree{display:none}
 }
 @media(max-width:560px){
   #sndBtn{display:none}
   .top-nav a{font-size:11px}
   .meta span:nth-child(3){display:none}
   .scrollhint{margin-top:36px}
+  .ny-count{gap:6px}
+  .ny-cell{padding:10px 4px}
+  .ny-cell b{font-size:22px}
+  .ny-cell small{font-size:9px;letter-spacing:1px}
+  .garland i{width:6px;height:9px}
 }
 </style>
 </head>
@@ -287,9 +329,10 @@ html.calm .hours i{transform:none!important}
 
 <div id="boot"><div class="boot-box"><div class="boot-logo">KROSS.SYS · GHOST PROTOCOL</div><div id="bootLines"></div><div class="boot-bar"><i></i></div></div></div>
 
-<div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
+<div class="glow" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
 <div class="sweep" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="fw" aria-hidden="true"></canvas>
 <div class="noise" aria-hidden="true"></div>
 <div class="scanlines" aria-hidden="true"></div>
 <div class="pg" id="pg" aria-hidden="true"></div>
@@ -305,6 +348,7 @@ html.calm .hours i{transform:none!important}
       <a href="#dossier">досье</a>
       <a href="#sound">звук</a>
       <a href="#rules">правила</a>
+      <a href="#ny">2027</a>
       <a href="#contact">связь</a>
     </nav>
     <div class="top-right">
@@ -318,18 +362,19 @@ html.calm .hours i{transform:none!important}
 
 <main class="wrap">
   <header class="hero" id="top">
+    <div class="garland" id="garland" aria-hidden="true"></div>
     <div class="id" id="sid"></div>
     <h1 class="big"><span style="--d:0ms">K</span><span style="--d:70ms">R</span><span style="--d:140ms">O</span><span style="--d:210ms">S</span><span style="--d:280ms">S</span></h1>
-    <div class="and">and <i>ezkkka</i></div>
+    <div class="and">and <i>ezkkka</i><span class="nybadge">NY · 2027</span></div>
     <div class="term"><span id="typed"></span><u></u></div>
-    <div class="meta"><span>MSK +0</span><span>14:00 — 05:00</span><span>TG / DISCORD ONLY</span></div>
+    <div class="meta"><span>MSK +0</span><span>14:00 — 05:00</span><span>TG / DISCORD ONLY</span><span class="gold">NY 2027</span></div>
     <div class="scrollhint"><i></i><span>scroll</span></div>
   </header>
 
   <div class="mq" aria-hidden="true">
     <div class="mq-track">
-      <span>KROSS ✕ EZKKKA ✕ GHOST MODE ✕ НОЧЬ ✕ ТИШИНА ✕ 14:00–05:00 ✕ KROSS ✕ EZKKKA ✕ GHOST MODE ✕ НОЧЬ ✕ ТИШИНА ✕ 14:00–05:00 ✕ KROSS ✕ EZKKKA ✕ GHOST MODE ✕ НОЧЬ ✕ ТИШИНА ✕ 14:00–05:00 ✕ </span>
-      <span aria-hidden="true">KROSS ✕ EZKKKA ✕ GHOST MODE ✕ НОЧЬ ✕ ТИШИНА ✕ 14:00–05:00 ✕ KROSS ✕ EZKKKA ✕ GHOST MODE ✕ НОЧЬ ✕ ТИШИНА ✕ 14:00–05:00 ✕ KROSS ✕ EZKKKA ✕ GHOST MODE ✕ НОЧЬ ✕ ТИШИНА ✕ 14:00–05:00 ✕ </span>
+      <span>KROSS ✕ EZKKKA ✕ GHOST MODE ✕ С НОВЫМ 2027 ✕ СНЕГ ✕ 14:00–05:00 ✕ KROSS ✕ EZKKKA ✕ GHOST MODE ✕ С НОВЫМ 2027 ✕ СНЕГ ✕ 14:00–05:00 ✕ KROSS ✕ EZKKKA ✕ GHOST MODE ✕ С НОВЫМ 2027 ✕ СНЕГ ✕ 14:00–05:00 ✕ </span>
+      <span aria-hidden="true">KROSS ✕ EZKKKA ✕ GHOST MODE ✕ С НОВЫМ 2027 ✕ СНЕГ ✕ 14:00–05:00 ✕ KROSS ✕ EZKKKA ✕ GHOST MODE ✕ С НОВЫМ 2027 ✕ СНЕГ ✕ 14:00–05:00 ✕ KROSS ✕ EZKKKA ✕ GHOST MODE ✕ С НОВЫМ 2027 ✕ СНЕГ ✕ 14:00–05:00 ✕ </span>
     </div>
   </div>
 
@@ -422,8 +467,8 @@ html.calm .hours i{transform:none!important}
 
   <div class="mq rev" aria-hidden="true">
     <div class="mq-track">
-      <span>БЕЗ ЛИЦА ✕ БЕЗ ШУМА ✕ ПО ДЕЛУ ✕ НОЧНОЙ РЕЖИМ ✕ ТОЛЬКО TG / DISCORD ✕ БЕЗ ЛИЦА ✕ БЕЗ ШУМА ✕ ПО ДЕЛУ ✕ НОЧНОЙ РЕЖИМ ✕ ТОЛЬКО TG / DISCORD ✕ БЕЗ ЛИЦА ✕ БЕЗ ШУМА ✕ ПО ДЕЛУ ✕ НОЧНОЙ РЕЖИМ ✕ ТОЛЬКО TG / DISCORD ✕ </span>
-      <span aria-hidden="true">БЕЗ ЛИЦА ✕ БЕЗ ШУМА ✕ ПО ДЕЛУ ✕ НОЧНОЙ РЕЖИМ ✕ ТОЛЬКО TG / DISCORD ✕ БЕЗ ЛИЦА ✕ БЕЗ ШУМА ✕ ПО ДЕЛУ ✕ НОЧНОЙ РЕЖИМ ✕ ТОЛЬКО TG / DISCORD ✕ БЕЗ ЛИЦА ✕ БЕЗ ШУМА ✕ ПО ДЕЛУ ✕ НОЧНОЙ РЕЖИМ ✕ ТОЛЬКО TG / DISCORD ✕ </span>
+      <span>БЕЗ ЛИЦА ✕ БЕЗ ШУМА ✕ ПО ДЕЛУ ✕ НОЧНОЙ РЕЖИМ ✕ ТОЛЬКО TG / DISCORD ✕ 2027 ❄ ✕ БЕЗ ЛИЦА ✕ БЕЗ ШУМА ✕ ПО ДЕЛУ ✕ НОЧНОЙ РЕЖИМ ✕ ТОЛЬКО TG / DISCORD ✕ 2027 ❄ ✕ БЕЗ ЛИЦА ✕ БЕЗ ШУМА ✕ ПО ДЕЛУ ✕ НОЧНОЙ РЕЖИМ ✕ ТОЛЬКО TG / DISCORD ✕ 2027 ❄ ✕ </span>
+      <span aria-hidden="true">БЕЗ ЛИЦА ✕ БЕЗ ШУМА ✕ ПО ДЕЛУ ✕ НОЧНОЙ РЕЖИМ ✕ ТОЛЬКО TG / DISCORD ✕ 2027 ❄ ✕ БЕЗ ЛИЦА ✕ БЕЗ ШУМА ✕ ПО ДЕЛУ ✕ НОЧНОЙ РЕЖИМ ✕ ТОЛЬКО TG / DISCORD ✕ 2027 ❄ ✕ БЕЗ ЛИЦА ✕ БЕЗ ШУМА ✕ ПО ДЕЛУ ✕ НОЧНОЙ РЕЖИМ ✕ ТОЛЬКО TG / DISCORD ✕ 2027 ❄ ✕ </span>
     </div>
   </div>
 
@@ -446,8 +491,49 @@ html.calm .hours i{transform:none!important}
     </div>
   </section>
 
-  <section class="row" id="contact">
+  <section class="row" id="ny">
     <div class="n" data-n="6">06</div>
+    <div>
+      <h2>Новый год · 2027</h2>
+      <div class="ny-grid">
+        <div>
+          <div class="ny-count">
+            <div class="ny-cell"><b id="nyD">00</b><small>дней</small></div>
+            <div class="ny-cell"><b id="nyH">00</b><small>часов</small></div>
+            <div class="ny-cell"><b id="nyM">00</b><small>минут</small></div>
+            <div class="ny-cell"><b id="nyS">00</b><small>секунд</small></div>
+          </div>
+          <div class="mut" id="nyNote">До боя курантов по Москве. Снег уже идёт.</div>
+          <div class="rowbtns">
+            <button class="btn shine" id="fwBtn">Запустить салют</button>
+            <button class="btn" id="giftBtn">Открыть подарок</button>
+            <button class="btn" id="snowBtn">Снег: вкл</button>
+          </div>
+          <div class="quote">Новый год в ghost mode: тихо снаружи, громко внутри.</div>
+        </div>
+        <svg class="tree" viewBox="0 0 200 250" aria-hidden="true">
+          <ellipse cx="100" cy="232" rx="78" ry="12" fill="rgba(215,236,255,.07)"/>
+          <rect x="90" y="196" width="20" height="30" rx="3" fill="#4a3220"/>
+          <polygon points="100,24 44,104 156,104" fill="#0f3d2a" stroke="#2ecc71" stroke-width="2"/>
+          <polygon points="100,62 32,152 168,152" fill="#0d3525" stroke="#2ecc71" stroke-width="2"/>
+          <polygon points="100,104 20,206 180,206" fill="#0b2d20" stroke="#2ecc71" stroke-width="2"/>
+          <polygon class="star" points="100,4 104,16 117,16 107,24 111,37 100,29 89,37 93,24 83,16 96,16" fill="#f6c453"/>
+          <circle class="tl" cx="80" cy="88" r="3.2" fill="#e11d2e" style="--d:0s"/>
+          <circle class="tl" cx="122" cy="82" r="3" fill="#f6c453" style="--d:.35s"/>
+          <circle class="tl" cx="100" cy="120" r="3.4" fill="#6dff3a" style="--d:.7s"/>
+          <circle class="tl" cx="62" cy="148" r="3" fill="#f6c453" style="--d:1.05s"/>
+          <circle class="tl" cx="140" cy="146" r="3.2" fill="#e11d2e" style="--d:1.4s"/>
+          <circle class="tl" cx="100" cy="170" r="3" fill="#f6c453" style="--d:1.75s"/>
+          <circle class="tl" cx="56" cy="192" r="3.2" fill="#6dff3a" style="--d:2.1s"/>
+          <circle class="tl" cx="144" cy="192" r="3" fill="#f6c453" style="--d:2.45s"/>
+          <circle class="tl" cx="100" cy="204" r="3.2" fill="#e11d2e" style="--d:2.8s"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" id="contact">
+    <div class="n" data-n="7">07</div>
     <div>
       <h2>Связь</h2>
       <a class="lk" href="https://t.me/duzepo" target="_blank" rel="noopener"><div><small>Telegram · написать</small><strong>@duzepo</strong></div><b>→</b></a>
@@ -462,13 +548,29 @@ html.calm .hours i{transform:none!important}
     </div>
   </section>
 
-  <div class="ft"><span>© KROSS</span><span id="vis"></span><span id="fclk"></span><span>build 2.0 · ghost</span></div>
+  <div class="ft"><span>© KROSS</span><span id="vis"></span><span id="fclk"></span><span>build 2.1 · new year</span></div>
 </main>
 
 <div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Командная палитра">
   <div class="pal-box">
     <div class="pal-in"><span>›</span><input id="palInput" placeholder="команда или раздел…" autocomplete="off" spellcheck="false"><kbd>esc</kbd></div>
     <div class="pal-list" id="palList"></div>
+  </div>
+</div>
+
+<div class="gift" id="gift" role="dialog" aria-modal="true" aria-label="Подарок">
+  <div class="gift-box">
+    <button class="gift-close" id="giftClose" aria-label="Закрыть">✕</button>
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="8" y="26" width="48" height="30" rx="3" fill="#e11d2e"/>
+      <rect x="6" y="18" width="52" height="10" rx="2" fill="#f6c453"/>
+      <rect x="28" y="18" width="8" height="38" fill="#f6c453"/>
+      <path d="M32 18c-6 0-13-2-13-7 0-3 3-4 6-3 4 1 6 5 7 10 1-5 3-9 7-10 3-1 6 0 6 3 0 5-7 7-13 7z" stroke="#f6c453" stroke-width="2.5" fill="none"/>
+    </svg>
+    <h3>С наступающим, 2027</h3>
+    <p>Пусть новый год будет тихим снаружи и громким внутри. Снег идёт, ghost mode не спит.</p>
+    <p class="mut">До встречи в 2027. Без лица, но с настроением.</p>
+    <button class="btn shine" id="giftOk">Забрать настроение</button>
   </div>
 </div>
 
@@ -523,7 +625,7 @@ document.addEventListener('click',e=>{if(e.target.closest('a,button,summary'))bl
   const seen=sstore.get('kross_boot')==='1';
   if(seen||!fxOn||RM){boot.remove();return}
   sstore.set('kross_boot','1');
-  const lines=['> init ghost_protocol.sys','> decrypt identity ......... ok','> sync signal msk+0 ........ ok','> access granted'];
+  const lines=['> init ghost_protocol.sys','> decrypt identity ......... ok','> sync signal msk+0 ........ ok','> load snow_engine ......... ok','> prepare ny_2027 .......... ok','> access granted'];
   const box=$('#bootLines');let i=0;
   (function next(){
     if(i>=lines.length){setTimeout(()=>{boot.classList.add('done');setTimeout(()=>boot.remove(),550)},320);return}
@@ -543,17 +645,20 @@ if(matchMedia('(pointer:fine)').matches&&!RM){
   addEventListener('pointerover',e=>{root.classList.toggle('cur-big',!!e.target.closest('a,button,summary,.chip,.kv,.track,textarea,input,.pal-item'))});
 }
 
+let snowOn=store.get('kross_snow')!=='0';
+
 (function canvasFX(){
   const cv=$('#fx'),cx=cv.getContext('2d');
-  let W,H,DPR,parts=[],drops=[],mx=innerWidth/2,my=innerHeight/2;
+  let W,H,DPR,flakes=[],stars=[],mx=innerWidth/2,my=innerHeight/2;
   const rnd=(a,b)=>a+Math.random()*(b-a);
+  const pick=a=>a[Math.random()*a.length|0];
   function size(){DPR=Math.min(devicePixelRatio||1,1.75);W=innerWidth;H=innerHeight;cv.width=W*DPR|0;cv.height=H*DPR|0;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(DPR,0,0,DPR,0,0)}
   const low=(navigator.hardwareConcurrency||4)<=4||innerWidth<700;
-  const NP=low?24:52,ND=low?14:30;
+  const NF=low?55:110,NS=low?24:44;
   function seed(){
-    parts=[];drops=[];
-    for(let i=0;i<NP;i++)parts.push({x:rnd(0,W),y:rnd(0,H),vx:rnd(-.16,.16),vy:rnd(-.16,.16),r:rnd(.5,1.8),a:rnd(.08,.4)});
-    for(let i=0;i<ND;i++)drops.push({x:rnd(0,W),y:rnd(-H,H),l:rnd(30,130),v:rnd(1.5,5),a:rnd(.04,.16),c:Math.random()<.7?'236,236,230':(Math.random()<.5?'225,29,46':'109,255,58')});
+    flakes=[];stars=[];
+    for(let i=0;i<NF;i++)flakes.push({x:rnd(0,W),y:rnd(0,H),r:rnd(1,3.2),vy:rnd(.35,1.5),vx:rnd(.05,.45),ph:rnd(0,6.28),sw:rnd(.4,1.2),a:rnd(.25,.85),c:pick(['255,255,255','255,255,255','255,255,255','215,236,255','246,196,83'])});
+    for(let i=0;i<NS;i++)stars.push({x:rnd(0,W),y:rnd(0,H),r:rnd(.4,1.2),a:rnd(.12,.45),ph:rnd(0,6.28),sp:rnd(.5,1.5)});
   }
   size();seed();
   addEventListener('resize',()=>{size();seed()});
@@ -561,36 +666,41 @@ if(matchMedia('(pointer:fine)').matches&&!RM){
   (function draw(){
     requestAnimationFrame(draw);
     if(document.hidden||root.classList.contains('calm'))return;
+    const t=performance.now()/1000;
     cx.clearRect(0,0,W,H);
-    for(const d of drops){
-      d.y+=d.v;
-      if(d.y-d.l>H){d.y=rnd(-200,-40);d.x=rnd(0,W)}
-      cx.strokeStyle=`rgba(${d.c},${d.a})`;
-      cx.beginPath();cx.moveTo(d.x,d.y-d.l);cx.lineTo(d.x,d.y);cx.stroke();
+    for(const s of stars){
+      cx.fillStyle=`rgba(215,236,255,${Math.max(0,s.a+Math.sin(t*s.sp+s.ph)*.12)})`;
+      cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill();
     }
-    for(const p of parts){
-      p.x+=p.vx;p.y+=p.vy;
-      const dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;
-      if(dd<12000){const f=(12000-dd)/12000*.55,s=Math.sqrt(dd||1);p.x+=dx/s*f;p.y+=dy/s*f}
-      if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;
-      if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10;
-      cx.fillStyle=`rgba(236,236,230,${p.a})`;
-      cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();
-    }
-    cx.strokeStyle='rgba(236,236,230,.05)';
-    cx.beginPath();
-    for(let i=0;i<parts.length;i++){
-      const a=parts[i];
-      for(let j=i+1;j<parts.length;j++){
-        const b=parts[j],dx=a.x-b.x,dy=a.y-b.y;
-        if(dx*dx+dy*dy<110*110){cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y)}
+    if(snowOn){
+      for(const f of flakes){
+        f.y+=f.vy;
+        f.x+=f.vx+Math.sin(t*f.sw+f.ph)*.35;
+        const dx=f.x-mx,dy=f.y-my,dd=dx*dx+dy*dy;
+        if(dd<8100&&dd>1){const s=(1-dd/8100)*.9,d=Math.sqrt(dd);f.x+=dx/d*s;f.y+=dy/d*s}
+        if(f.x<-10)f.x=W+10;if(f.x>W+10)f.x=-10;
+        if(f.y>H+10){f.y=-10;f.x=rnd(0,W)}
+        cx.fillStyle=`rgba(${f.c},${f.a})`;
+        cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill();
       }
     }
-    cx.stroke();
   })();
 })();
 
-const PH=['> всё или ничего','> тихо. но на полную.','> ghost mode: on','> night protocol active','> без лица. без шума. по делу.'];
+const snowBtn=$('#snowBtn');
+function snowLabel(){snowBtn.textContent='Снег: '+(snowOn?'вкл':'выкл')}
+snowBtn.addEventListener('click',()=>{snowOn=!snowOn;store.set('kross_snow',snowOn?'1':'0');snowLabel();toast(snowOn?'снегопад включён':'снегопад выключен')});
+snowLabel();
+
+(function garland(){
+  const g=$('#garland');if(!g)return;
+  const n=Math.max(14,Math.min(30,Math.floor(innerWidth/46)));
+  let html='';
+  for(let i=0;i<n;i++)html+=`<i style="--d:${(i%7)*.33}s"></i>`;
+  g.innerHTML=html;
+})();
+
+const PH=['> снег идёт. город спит.','> до нового года — считаем.','> ghost mode: new year edition','> тихо. но на полную.','> без лица. без шума. по делу.'];
 (function typeLoop(){
   const el=$('#typed');
   let i=0,pos=0,del=false;
@@ -606,7 +716,7 @@ const PH=['> всё или ничего','> тихо. но на полную.','
   })();
 })();
 
-$('#sid').textContent='ID KRS-'+Math.random().toString(36).slice(2,6).toUpperCase()+' · ДОСТУП ОТКРЫТ';
+$('#sid').textContent='ID KRS-'+Math.random().toString(36).slice(2,6).toUpperCase()+' · НОВОГОДНИЙ ПРОТОКОЛ';
 
 function status(){
   const n=msk(),h=n.getHours(),on=h>=14||h<5;
@@ -632,6 +742,57 @@ status();setInterval(status,30000);
   $('#hours').innerHTML=hs;
 })();
 $('#mood').innerHTML='Настроение дня: <b>'+['тихий','на фокусе','ночной режим','в тени','молчу и слушаю'][Math.floor(Date.now()/864e5)%5]+'</b>';
+
+const fwCv=$('#fw'),fwCtx=fwCv.getContext('2d');
+let fwW,fwH,fwParts=[],fwRunning=false;
+function fwSize(){const d=Math.min(devicePixelRatio||1,2);fwW=innerWidth;fwH=innerHeight;fwCv.width=fwW*d;fwCv.height=fwH*d;fwCv.style.width=fwW+'px';fwCv.style.height=fwH+'px';fwCtx.setTransform(d,0,0,d,0,0)}
+function fwBurst(x,y){
+  const cols=['#e11d2e','#6dff3a','#f6c453','#d7ecff','#ffffff'];
+  for(let i=0;i<70;i++){
+    const a=Math.random()*Math.PI*2,s=Math.random()*5+1.4;
+    fwParts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:Math.random()*2+1,a:1,c:cols[Math.random()*cols.length|0]});
+  }
+  if(!fwRunning){fwRunning=true;fwLoop()}
+}
+function fwLoop(){
+  if(!fwParts.length){fwCtx.clearRect(0,0,fwW,fwH);fwRunning=false;return}
+  requestAnimationFrame(fwLoop);
+  fwCtx.clearRect(0,0,fwW,fwH);
+  for(const p of fwParts){
+    p.vy+=.035;p.x+=p.vx;p.y+=p.vy;p.a-=.012;
+    fwCtx.globalAlpha=Math.max(0,p.a);
+    fwCtx.fillStyle=p.c;
+    fwCtx.beginPath();fwCtx.arc(p.x,p.y,p.r,0,7);fwCtx.fill();
+  }
+  fwCtx.globalAlpha=1;
+  fwParts=fwParts.filter(p=>p.a>0);
+}
+function fireworks(){
+  if(root.classList.contains('calm')){toast('включи FX для салюта');return}
+  fwSize();
+  for(let i=0;i<6;i++)setTimeout(()=>fwBurst(fwW*(.2+Math.random()*.6),fwH*(.18+Math.random()*.35)),i*230);
+}
+addEventListener('resize',()=>{if(fwRunning)fwSize()});
+$('#fwBtn').addEventListener('click',fireworks);
+
+const gift=$('#gift');
+function openGift(){gift.classList.add('open');fireworks()}
+function closeGift(){gift.classList.remove('open')}
+$('#giftBtn').addEventListener('click',openGift);
+$('#giftClose').addEventListener('click',closeGift);
+$('#giftOk').addEventListener('click',closeGift);
+gift.addEventListener('click',e=>{if(e.target===gift)closeGift()});
+
+function nyTick(){
+  const target=new Date('2027-01-01T00:00:00+03:00');
+  let d=target-new Date();
+  if(d<0)d=0;
+  $('#nyD').textContent=String(Math.floor(d/864e5)).padStart(2,'0');
+  $('#nyH').textContent=String(Math.floor(d/36e5)%24).padStart(2,'0');
+  $('#nyM').textContent=String(Math.floor(d/6e4)%60).padStart(2,'0');
+  $('#nyS').textContent=String(Math.floor(d/1e3)%60).padStart(2,'0');
+}
+nyTick();setInterval(nyTick,1000);
 
 const TRACKS=['wata wata','red weather','one way ticket','cachalot'];
 let playing=-1;
@@ -737,7 +898,7 @@ const rev=new IntersectionObserver(es=>{
   });
 },{threshold:.15});
 $$('.row').forEach(r=>{
-  $$('.kv,.track,.chip,details,.lk,.rl div,.card,.fact,.quote',r).forEach((c,i)=>c.style.setProperty('--i',i));
+  $$('.kv,.track,.chip,details,.lk,.rl div,.card,.fact,.quote,.ny-cell,.tree',r).forEach((c,i)=>c.style.setProperty('--i',i));
   rev.observe(r);
 });
 
@@ -755,11 +916,15 @@ const CMDS=[
   {t:'Досье',h:'03 · данные',go:'#dossier'},
   {t:'Звук',h:'04 · onda andar',go:'#sound'},
   {t:'Правила',h:'05 · faq',go:'#rules'},
-  {t:'Связь',h:'06 · контакты',go:'#contact'},
+  {t:'Новый год 2027',h:'06 · праздник',go:'#ny'},
+  {t:'Связь',h:'07 · контакты',go:'#contact'},
   {t:'Наверх',h:'hero',go:'#top'},
   {t:'Скопировать Discord',h:'krossqq',act:()=>copy('krossqq')},
   {t:'Открыть Telegram',h:'@duzepo',act:()=>window.open('https://t.me/duzepo','_blank','noopener')},
   {t:'Случайный трек',h:'плейлист',act:randomTrack},
+  {t:'Салют',h:'fireworks',act:fireworks},
+  {t:'Подарок',h:'открыть',act:openGift},
+  {t:'Снегопад',h:'вкл / выкл',act:()=>snowBtn.click()},
   {t:'Переключить FX',h:'анимации',act:()=>setFX(!fxOn)},
   {t:'Переключить звук',h:'ui sounds',act:()=>sndBtn.click()},
   {t:'Поделиться',h:'share',act:share},
@@ -800,6 +965,7 @@ $('#palBtn').addEventListener('click',openPal);
 addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.classList.contains('open')?closePal():openPal();return}
   if(e.key==='Escape'&&pal.classList.contains('open'))closePal();
+  if(e.key==='Escape'&&gift.classList.contains('open'))closeGift();
   if(e.key==='/'&&!(e.target.matches&&e.target.matches('input,textarea'))){e.preventDefault();openPal()}
 });
 
